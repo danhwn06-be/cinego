@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | CineGO</title>
+</head>
+<body>
+    <main>
+        <h1>Đăng nhập</h1>
+        <form data-auth-form="login">
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Mật khẩu
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <p id="form-error" role="alert"></p>
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <p>Chưa có tài khoản? <a href="/register.html">Đăng ký</a></p>
+    </main>
+    <script type="module" src="/js/auth-form.js"></script>
+</body>
+</html>

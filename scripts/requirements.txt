@@ -1,3 +1,3 @@
 PyMySQL==1.1.1
-cryptography>=42  # required for MySQL 8 caching_sha2_password when connecting without TLS
+cryptography>=42  # required for MySQL 8 caching_sha2_password when connecting without TLS.
 python-dotenv==1.0.1

@@ -1,4 +1,5 @@
 -- Drop child tables first, then parent tables (due to foreign keys)
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS showtimes;
 DROP TABLE IF EXISTS seats;
 DROP TABLE IF EXISTS auditoriums;
@@ -6,6 +7,16 @@ DROP TABLE IF EXISTS cinemas;
 DROP TABLE IF EXISTS movie_genres;
 DROP TABLE IF EXISTS genres;
 DROP TABLE IF EXISTS movies;
+
+CREATE TABLE users (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email           VARCHAR(254) NOT NULL,
+  password_hash   VARCHAR(100) NOT NULL,
+  display_name    VARCHAR(60) NOT NULL,
+  created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_users_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE movies (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
