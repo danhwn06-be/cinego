@@ -3,7 +3,7 @@ import mysql from 'mysql2/promise';
 
 const app = express();
 
-// Pool = "bể kết nối": tái sử dụng kết nối DB thay vì mở/đóng mỗi request
+// Pool = reusable connection cache: reuse DB connections instead of opening/closing one per request
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
@@ -12,10 +12,10 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME,
 });
 
-app.use(express.json());    // cho phép đọc body dạng JSON
-app.use(express.static('frontend'));    // phục vụ file HTML/CSS/JS trong thư mục frontend
+app.use(express.json());    // parse JSON request bodies
+app.use(express.static('frontend'));    // serve HTML/CSS/JS files from the frontend directory
 
-//Endpoint kiểm tra sức khỏe hệ thống
+// Health check endpoint
 app.get('/api/health', async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT 1 AS ok');
