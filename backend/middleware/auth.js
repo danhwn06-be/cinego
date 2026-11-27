@@ -40,3 +40,17 @@ export function requireAuth(req, res, next) {
         return res.status(401).json({ error: { code: 'INVALID_TOKEN' } });
     }
 }
+
+// Like requireAuth, but anonymous requests are allowed through (req.userId stays undefined).
+export function optionalAuth(req, res, next) {
+    const token = req.cookies[COOKIE_NAME];
+    if (token) {
+        try {
+            const payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+            req.userId = Number(payload.sub)
+        } catch {
+            // An invalid token is treated as "not logged in".
+        }
+    }
+    next();
+}

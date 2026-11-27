@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn ghế | CineGO</title>
+    <link rel="stylesheet" href="/css/seats.css">
+</head>
+<body>
+    <header>
+        <a href="/">CineGO</a>
+        <nav id="auth-nav"></nav>
+    </header>
+
+    <main>
+        <h1>Chọn ghế</h1>
+        <p id="showtime-info">Đang tải...</p>
+        
+        <ul class="legend" aria-label="Chú thích">
+            <li><span class="seat" data-state="available"></span>Trống</li>
+            <li><span class="seat" data-state="selected"></span>Đang chọn</li>
+            <li><span class="seat" data-state="mine"></span>Bạn đang giữ</li>
+            <li><span class="seat" data-state="held"></span>Người khác giữ</li>
+            <li><span class="seat" data-type="vip"></span>Ghế VIP</li>
+        </ul>
+
+        <div class="screen">Màn hình</div>
+        <div id="seat-map" class="seat-map"></div>
+
+        <section aria-live="polite">
+            <div id="summary"></div>
+            <p id="timer"></p>
+        </section>
+
+        <p id="page-error" role="alert"></p>
+
+        <div class="actions">
+            <button id="holdbutton" type="button" disabled>Giữ ghế</button>
+            <button id="release-button" type="button" hidden>Hủy giữ ghế</button>
+        </div>
+    </main>
+
+    <script type="module" src="/js/seats.js"></script>
+</body>
+</html>

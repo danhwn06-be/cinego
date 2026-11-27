@@ -1,12 +1,13 @@
 -- Drop child tables first, then parent tables (due to foreign keys)
-DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS seat_holds;
 DROP TABLE IF EXISTS showtimes;
 DROP TABLE IF EXISTS seats;
 DROP TABLE IF EXISTS auditoriums;
 DROP TABLE IF EXISTS cinemas;
 DROP TABLE IF EXISTS movie_genres;
-DROP TABLE IF EXISTS genres;
 DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS genres;
+DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
   id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -97,4 +98,20 @@ CREATE TABLE showtimes (
   INDEX idx_showtimes_movie_start (movie_id, starts_at),
   CONSTRAINT fk_st_movie FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
   CONSTRAINT fk_st_aud FOREIGN KEY (auditorium_id) REFERENCES auditoriums(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE seat_holds (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  showtime_id   INT UNSIGNED NOT NULL,
+  seat_id       INT UNSIGNED NOT NULL,
+  user_id       INT UNSIGNED NOT NULL,
+  expires_at    DATETIME NOT NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_hold_showtime_seat (showtime_id, seat_id),
+  INDEX idx_hold_user_showtime (user_id, showtime_id),
+  INDEX idx_hold_expires (expires_at),
+  CONSTRAINT fk_hold_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_hold_seat FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE CASCADE,
+  CONSTRAINT fk_hold_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
